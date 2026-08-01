@@ -846,6 +846,8 @@ Community is not an MVP launch blocker. It should be enabled only after moderati
 - Moderators can respond within the documented service level.
 - User-generated media has size and type restrictions.
 - Account deletion processes associated posts and comments according to the published policy.
+- Community/social graph relationships (blocking, muting, reply threading, visibility edges, and moderation state) remain intact across sync, migration, and account lifecycle operations.
+- Any community-layer repair or backfill process must be idempotent, auditable, and must not silently drop graph edges.
 
 ---
 
@@ -1646,6 +1648,8 @@ Server-write only:
 - Sensitive client and project data should use document-level or row-level permissions.
 - Use Appwrite Teams or the closest installed-version equivalent for organization and project access.
 - Server functions validate both authentication and business authorization.
+- RBAC must be paired with stateful server-managed session controls (revocation support, absolute/idle expiry, device/session metadata, and forced logout handling for role or risk changes).
+- Session state transitions (login, refresh, revoke, expire, sign-out, suspension) must be auditable and consistently enforced across API and Realtime channels.
 
 ### Suggested team model
 
@@ -1665,6 +1669,8 @@ Server-write only:
 - Public user cannot enumerate private IDs.
 - File bucket permissions match record permissions.
 - Signed URLs or file preview permissions expire appropriately.
+- Revoked or expired sessions cannot call protected APIs or maintain privileged Realtime subscriptions.
+- Role downgrades and suspensions invalidate stale sessions fast enough to prevent privilege carryover.
 
 ---
 

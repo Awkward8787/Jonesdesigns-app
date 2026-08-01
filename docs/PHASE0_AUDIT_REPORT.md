@@ -79,7 +79,14 @@ The following remain blocked until audit approval:
 - Medusa checkout implementation work
 - RoomPlan feature work
 
-## 7) Commands/evidence used
+## 7) Additional requirement captured (post-audit directive)
+
+The specification now explicitly requires:
+
+- RBAC to include stateful user session management (server-managed session lifecycle, revocation, expiry, and auditability).
+- Community/social graph experience to remain fully intact with non-regression guarantees for relationship and moderation integrity.
+
+## 8) Commands/evidence used
 
 - repository and git state inspection
 - tracked file inventory
